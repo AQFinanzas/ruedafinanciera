@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<!-- saved from url=(0252)file:///Users/aqfinanzas/Library/Application%20Support/Claude/local-agent-mode-sessions/14780b9b-3168-4500-84bb-fa4337af3575/297b3031-5925-4957-9b8c-313ce97505ef/local_a9d0d153-794b-441e-b56e-66d9026e6e56/outputs/Rueda%20Financiera%20-%20Excedente.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rueda Financiera | Excedente</title>
+<style>
+  :root{
+    --navy:#1E1A6E;
+    --navy-dark:#141150;
+    --orange:#F15A29;
+    --orange-light:#FF7A45;
+    --blue:#29ABE2;
+    --blue-light:#7FD3F5;
+    --bg:#F4F6FB;
+    --card:#FFFFFF;
+    --text:#232145;
+    --muted:#767491;
+    --green:#3CB878;
+    --yellow:#F2C94C;
+    --red:#EB5757;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{
+    max-width:900px;
+    margin:0 auto;
+    padding:24px 20px 60px;
+  }
+  /* HEADER / LOGO */
+  header.top{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    margin-bottom:28px;
+  }
+  .logo-svg{ width:260px; height:auto; }
+  .subtitle{
+    color:var(--muted);
+    font-size:15px;
+    text-align:center;
+    max-width:520px;
+  }
+  h1.page-title{
+    font-size:26px;
+    margin:14px 0 4px;
+    color:var(--navy);
+    text-align:center;
+  }
+
+  /* PROGRESS */
+  .progress-wrap{
+    background:#e3e6f3;
+    border-radius:20px;
+    height:10px;
+    width:100%;
+    overflow:hidden;
+    margin:18px 0 6px;
+  }
+  .progress-bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--orange), var(--blue));
+    border-radius:20px;
+    transition:width .35s ease;
+  }
+  .progress-label{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+
+  /* CARDS */
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    box-shadow:0 4px 18px rgba(30,26,110,0.08);
+    padding:28px 26px;
+    margin-bottom:20px;
+  }
+  .intro-card p{ line-height:1.6; font-size:15px; }
+  .rules{
+    background:#f0f2fb;
+    border-left:4px solid var(--orange);
+    padding:14px 16px;
+    border-radius:8px;
+    font-size:14px;
+    margin:16px 0;
+  }
+  .start-btn, .nav-btn, .restart-btn{
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:14px 30px;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .start-btn:hover, .nav-btn:hover:not(:disabled), .restart-btn:hover{
+    background:var(--orange);
+    transform:translateY(-2px);
+  }
+  .nav-btn:disabled{
+    background:#c9cbe0;
+    cursor:not-allowed;
+  }
+  .center{ text-align:center; }
+
+  /* SECTION HEADER */
+  .section-header{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+  }
+  .section-num{
+    width:44px; height:44px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:700; font-size:19px;
+    flex-shrink:0;
+  }
+  .section-title{
+    font-size:20px;
+    font-weight:700;
+    color:var(--navy);
+  }
+
+  /* QUESTIONS */
+  .question{
+    padding:16px 0;
+    border-bottom:1px solid #eef0f8;
+  }
+  .question:last-child{ border-bottom:none; }
+  .question p{
+    font-size:15.5px;
+    font-weight:600;
+    margin:0 0 12px;
+    color:var(--text);
+  }
+  .options{ display:flex; gap:12px; }
+  .opt-btn{
+    flex:1;
+    max-width:120px;
+    padding:10px 0;
+    border-radius:10px;
+    border:2px solid #dcdfef;
+    background:#fff;
+    font-weight:700;
+    font-size:14px;
+    color:var(--muted);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .opt-btn.selected-si{
+    background:var(--blue);
+    border-color:var(--blue);
+    color:#fff;
+  }
+  .opt-btn.selected-no{
+    background:var(--orange);
+    border-color:var(--orange);
+    color:#fff;
+  }
+  .opt-btn:hover{ transform:translateY(-1px); }
+
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:10px;
+  }
+  .step-indicator{ font-size:13px; color:var(--muted); }
+
+  /* RESULTS */
+  .score-hero{
+    text-align:center;
+    padding:10px 0 6px;
+  }
+  .score-num{
+    font-size:56px;
+    font-weight:800;
+    color:var(--navy);
+    line-height:1;
+  }
+  .score-max{ font-size:20px; color:var(--muted); }
+  .score-tier{
+    display:inline-block;
+    margin-top:10px;
+    padding:6px 18px;
+    border-radius:20px;
+    font-weight:700;
+    font-size:14px;
+    color:#fff;
+  }
+  .tier-low{ background:var(--orange); }
+  .tier-mid{ background:var(--yellow); color:var(--navy); }
+  .tier-high{ background:var(--green); }
+
+  .wheel-wrap{
+    display:flex;
+    justify-content:center;
+    margin:22px 0;
+  }
+  .intro-caption{
+    text-align:center;
+    font-size:13.5px;
+    color:var(--muted);
+    margin:-6px 0 18px;
+    min-height:18px;
+    transition:color .15s ease;
+  }
+  .intro-slice{
+    cursor:pointer;
+    transition:transform .18s ease, opacity .18s ease;
+    transform-box:fill-box;
+    transform-origin:center;
+  }
+  .intro-slice:hover{
+    transform:scale(1.045);
+  }
+  .intro-slice.dim{ opacity:0.55; }
+  .intro-label{
+    pointer-events:none;
+    font-weight:700;
+  }
+  .intro-label-line{ pointer-events:none; }
+
+  .breakdown{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:18px;
+  }
+  @media (max-width:560px){ .breakdown{ grid-template-columns:1fr; } }
+  .breakdown-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px;
+    border-radius:10px;
+    background:#f7f8fd;
+  }
+  .swatch{ width:14px; height:14px; border-radius:4px; flex-shrink:0; }
+  .breakdown-item .label{ font-size:13px; flex:1; }
+  .breakdown-item .val{ font-weight:700; font-size:14px; color:var(--navy); }
+
+  .reco-list{
+    margin-top:22px;
+  }
+  .reco-item{
+    display:flex;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid #eef0f8;
+  }
+  .reco-item:last-child{ border-bottom:none; }
+  .reco-letter{
+    flex-shrink:0;
+    width:30px; height:30px;
+    border-radius:50%;
+    background:var(--navy);
+    color:#fff;
+    font-weight:700;
+    font-size:13px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .reco-item p{ margin:0; font-size:14.5px; line-height:1.55; }
+
+  .congrats-box{
+    background:linear-gradient(135deg, #e9f9f1, #eef7fd);
+    border-radius:14px;
+    padding:20px 22px;
+    margin-top:20px;
+    font-size:15px;
+    line-height:1.6;
+    color:var(--navy);
+    font-weight:600;
+    text-align:center;
+  }
+
+  footer.brand-footer{
+    text-align:center;
+    margin-top:30px;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <svg class="logo-svg" viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
+      <!-- speed lines -->
+      <rect x="70" y="58" width="60" height="14" rx="7" fill="var(--navy)"></rect>
+      <rect x="100" y="80" width="90" height="14" rx="7" fill="var(--navy)"></rect>
+      <rect x="80" y="102" width="40" height="14" rx="7" fill="var(--navy)"></rect>
+      <!-- coin -->
+      <circle cx="245" cy="95" r="62" fill="var(--orange)"></circle>
+      <circle cx="225" cy="95" r="62" fill="var(--navy)"></circle>
+      <text x="225" y="122" font-size="72" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif">$</text>
+      <!-- wordmark -->
+      <text x="70" y="205" font-size="66" font-weight="800" fill="var(--navy)" font-family="Arial, sans-serif" letter-spacing="-1">Excedente</text>
+      <!-- swooshes -->
+      <path d="M310 214 C 400 198, 500 196, 590 186" stroke="var(--blue)" stroke-width="5" fill="none" stroke-linecap="round"></path>
+      <path d="M340 226 C 420 214, 510 210, 600 202" stroke="var(--blue)" stroke-width="5" fill="none" stroke-linecap="round"></path>
+    </svg>
+    <h1 class="page-title">Test de la Rueda Financiera</h1>
+    <p class="subtitle">Evalúa tus 7 áreas financieras clave y descubre en dónde enfocar tu próximo paso.</p>
+  </header>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="progress-label"><span id="progressText">Introducción</span><span id="scoreLive"></span></div>
+
+  <!-- INTRO -->
+  <div class="card intro-card" id="screen-intro">
+    <p>Este test consta de <strong>7 áreas financieras</strong> con <strong>5 preguntas</strong> cada una (35 preguntas en total). Responde con honestidad SÍ o NO a cada una.</p>
+
+    <div class="wheel-wrap">
+      <svg id="introWheelSvg" width="440" height="440" viewBox="0 0 440 440" style="overflow:visible; max-width:100%; height:auto;"><path class="intro-slice" data-index="0" d="M 220 220 L 220 110 A 110 110 0 0 1 306.0014630714833 151.4161217955393 Z" fill="#F2C94C" stroke="#fff" stroke-width="3" onmouseenter="hoverIntroSlice(0)" onmouseleave="unhoverIntroSlice()" onclick="jumpToSection(0)"><title>Manejo de una mentalidad financiera adecuada</title></path><text class="intro-label" x="249.59087100781747" y="158.55392320905503" font-size="18" fill="#fff" text-anchor="middle" dominant-baseline="middle" style="pointer-events:none;">1</text><line class="intro-label-line" x1="267.7272113029314" y1="120.8934245307339" x2="284.2147933893986" y2="86.65660755044198" stroke="#c7cae2" stroke-width="1.5"></line><text class="intro-label" x="290.2147933893986" y="68.65660755044198" font-size="12" fill="var(--navy)" text-anchor="start">una</text><text class="intro-label" x="290.2147933893986" y="81.65660755044198" font-size="12" fill="var(--navy)" text-anchor="start">mentalidad</text><text class="intro-label" x="290.2147933893986" y="94.65660755044198" font-size="12" fill="var(--navy)" text-anchor="start">financiera</text><text class="intro-label" x="290.2147933893986" y="107.65660755044198" font-size="12" fill="var(--navy)" text-anchor="start">adecuada</text><path class="intro-slice" data-index="1" d="M 220 220 L 306.0014630714833 151.4161217955393 A 110 110 0 0 1 327.2420703400006 244.4773027351946 Z" fill="#F2994A" stroke="#fff" stroke-width="3" onmouseenter="hoverIntroSlice(1)" onmouseleave="unhoverIntroSlice()" onclick="jumpToSection(1)"><title>Manejo de los gastos</title></path><text class="intro-label" x="286.49008361080035" y="204.82407230417937" font-size="18" fill="#fff" text-anchor="middle" dominant-baseline="middle" style="pointer-events:none;">2</text><line class="intro-label-line" x1="327.2420703400006" y1="195.5226972648054" x2="364.2893310029099" y2="187.06690177446546" stroke="#c7cae2" stroke-width="1.5"></line><text class="intro-label" x="370.2893310029099" y="181.06690177446546" font-size="12" fill="var(--navy)" text-anchor="start">los</text><text class="intro-label" x="370.2893310029099" y="194.06690177446546" font-size="12" fill="var(--navy)" text-anchor="start">gastos</text><path class="intro-slice" data-index="2" d="M 220 220 L 327.2420703400006 244.4773027351946 A 110 110 0 0 1 267.7272113029314 319.1065754692661 Z" fill="#EB5757" stroke="#fff" stroke-width="3" onmouseenter="hoverIntroSlice(2)" onmouseleave="unhoverIntroSlice()" onclick="jumpToSection(2)"><title>Manejo de ingresos</title></path><text class="intro-label" x="273.32090710431964" y="262.52200448676564" font-size="18" fill="#fff" text-anchor="middle" dominant-baseline="middle" style="pointer-events:none;">3</text><line class="intro-label-line" x1="306.0014630714833" y1="288.5838782044607" x2="335.71105940526843" y2="312.27649067509253" stroke="#c7cae2" stroke-width="1.5"></line><text class="intro-label" x="341.71105940526843" y="312.27649067509253" font-size="12" fill="var(--navy)" text-anchor="start">ingresos</text><path class="intro-slice" data-index="3" d="M 220 220 L 267.7272113029314 319.1065754692661 A 110 110 0 0 1 172.27278869706862 319.1065754692661 Z" fill="#EB5B8D" stroke="#fff" stroke-width="3" onmouseenter="hoverIntroSlice(3)" onmouseleave="unhoverIntroSlice()" onclick="jumpToSection(3)"><title>Manejo de ahorro y partidas</title></path><text class="intro-label" x="220" y="288.2" font-size="18" fill="#fff" text-anchor="middle" dominant-baseline="middle" style="pointer-events:none;">4</text><line class="intro-label-line" x1="220" y1="330" x2="220" y2="368" stroke="#c7cae2" stroke-width="1.5"></line><text class="intro-label" x="220" y="362" font-size="12" fill="var(--navy)" text-anchor="middle">ahorro y</text><text class="intro-label" x="220" y="375" font-size="12" fill="var(--navy)" text-anchor="middle">partidas</text><path class="intro-slice" data-index="4" d="M 220 220 L 172.27278869706862 319.1065754692661 A 110 110 0 0 1 112.7579296599994 244.4773027351946 Z" fill="#3A3866" stroke="#fff" stroke-width="3" onmouseenter="hoverIntroSlice(4)" onmouseleave="unhoverIntroSlice()" onclick="jumpToSection(4)"><title>Manejo de los pasivos y la deuda</title></path><text class="intro-label" x="166.67909289568036" y="262.52200448676564" font-size="18" fill="#fff" text-anchor="middle" dominant-baseline="middle" style="pointer-events:none;">5</text><line class="intro-label-line" x1="133.99853692851673" y1="288.5838782044607" x2="104.28894059473159" y2="312.2764906750926" stroke="#c7cae2" stroke-width="1.5"></line><text class="intro-label" x="98.28894059473159" y="300.2764906750926" font-size="12" fill="var(--navy)" text-anchor="end">los</text><text class="intro-label" x="98.28894059473159" y="313.2764906750926" font-size="12" fill="var(--navy)" text-anchor="end">pasivos y</text><text class="intro-label" x="98.28894059473159" y="326.2764906750926" font-size="12" fill="var(--navy)" text-anchor="end">la deuda</text><path class="intro-slice" data-index="5" d="M 220 220 L 112.7579296599994 244.4773027351946 A 110 110 0 0 1 133.99853692851673 151.4161217955393 Z" fill="#1E3A5F" stroke="#fff" stroke-width="3" onmouseenter="hoverIntroSlice(5)" onmouseleave="unhoverIntroSlice()" onclick="jumpToSection(5)"><title>Manejo de los activos</title></path><text class="intro-label" x="153.50991638919965" y="204.82407230417937" font-size="18" fill="#fff" text-anchor="middle" dominant-baseline="middle" style="pointer-events:none;">6</text><line class="intro-label-line" x1="112.7579296599994" y1="195.52269726480543" x2="75.7106689970901" y2="187.0669017744655" stroke="#c7cae2" stroke-width="1.5"></line><text class="intro-label" x="69.7106689970901" y="181.0669017744655" font-size="12" fill="var(--navy)" text-anchor="end">los</text><text class="intro-label" x="69.7106689970901" y="194.0669017744655" font-size="12" fill="var(--navy)" text-anchor="end">activos</text><path class="intro-slice" data-index="6" d="M 220 220 L 133.99853692851673 151.4161217955393 A 110 110 0 0 1 219.99999999999997 110 Z" fill="#3CB878" stroke="#fff" stroke-width="3" onmouseenter="hoverIntroSlice(6)" onmouseleave="unhoverIntroSlice()" onclick="jumpToSection(6)"><title>Manejo de las inversiones</title></path><text class="intro-label" x="190.40912899218253" y="158.55392320905503" font-size="18" fill="#fff" text-anchor="middle" dominant-baseline="middle" style="pointer-events:none;">7</text><line class="intro-label-line" x1="172.2727886970686" y1="120.89342453073391" x2="155.7852066106014" y2="86.65660755044198" stroke="#c7cae2" stroke-width="1.5"></line><text class="intro-label" x="149.7852066106014" y="80.65660755044198" font-size="12" fill="var(--navy)" text-anchor="end">las</text><text class="intro-label" x="149.7852066106014" y="93.65660755044198" font-size="12" fill="var(--navy)" text-anchor="end">inversiones</text></svg>
+    </div>
+    <p class="intro-caption" id="introCaption" style="color: var(--muted); font-weight: 400;">Pasa el cursor sobre cada porción de la rueda para ver el área, o haz clic para comenzar directamente en esa sección.</p>
+
+    <div class="rules">
+      <strong>Puntaje:</strong> cada respuesta "NO" vale 1 punto y cada "SÍ" vale 2 puntos. El puntaje total va de 35 a 70 puntos. Al finalizar verás tu resultado por área y una recomendación personalizada.
+    </div>
+    <div class="center">
+      <button class="start-btn" onclick="startTest()">Comenzar test</button>
+    </div>
+  </div>
+
+  <!-- QUESTIONS SCREEN -->
+  <div class="card hidden" id="screen-quiz">
+    <div class="section-header">
+      <div class="section-num" id="secNum">1</div>
+      <div class="section-title" id="secTitle"></div>
+    </div>
+    <div id="questionsContainer"></div>
+    <div class="nav-row">
+      <button class="nav-btn" id="prevBtn" onclick="prevSection()">Anterior</button>
+      <span class="step-indicator" id="stepIndicator"></span>
+      <button class="nav-btn" id="nextBtn" onclick="nextSection()">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div class="card hidden" id="screen-results">
+    <div class="score-hero">
+      <div class="score-num" id="finalScore">0</div>
+      <div class="score-max" id="scoreMaxLabel">de 70 puntos</div>
+      <div class="score-tier" id="scoreTier"></div>
+    </div>
+
+    <div class="wheel-wrap">
+      <svg id="wheelSvg" width="300" height="300" viewBox="0 0 300 300"></svg>
+    </div>
+
+    <div class="breakdown" id="breakdownContainer"></div>
+
+    <div id="lowResultBlock" class="hidden">
+      <h3 style="color:var(--navy);margin-top:26px;">Recomendaciones para ti</h3>
+      <div class="reco-list" id="recoList"></div>
+    </div>
+
+    <div id="highResultBlock" class="hidden">
+      <div class="congrats-box">
+        ¡FELICITACIONES! Lo estás haciendo muy bien. Continúa comprometido con tu plan financiero y disciplinado con tus acciones; no cabe duda de que solo es cuestión de tiempo para que puedas <strong>GENERAR RIQUEZA</strong> de forma consistente y escalable.
+      </div>
+    </div>
+
+    <div class="center" style="margin-top:26px;">
+      <button class="restart-btn" onclick="restartTest()">Volver a realizar el test</button>
+    </div>
+  </div>
+
+  <footer class="brand-footer">Excedente · Rueda Financiera</footer>
+</div>
+
+<script>
+const sections = [
+  {
+    title: "Manejo de una mentalidad financiera adecuada",
+    color: "#F2C94C",
+    questions: [
+      "¿Piensas que un manejo adecuado de las finanzas personales puede ser beneficioso para tu proyecto de vida?",
+      "¿Sientes que puedes mejorar tus hábitos financieros?",
+      "¿Tienes un alto nivel de compromiso para comenzar a tener control de tu dinero?",
+      "¿Estás dispuesto a hacer los cambios necesarios para obtener resultados diferentes en tus finanzas?",
+      "¿Eres una persona agradecida con aquello que tienes o has logrado hasta hoy?"
+    ]
+  },
+  {
+    title: "Manejo de los gastos",
+    color: "#F2994A",
+    questions: [
+      "¿Gastas más dinero de lo que ganas?",
+      "¿Llevas un control diario y detallado de tus gastos?",
+      "¿Realizas un cierre al final de mes y haces una evaluación de tus gastos?",
+      "¿Manejas partidas independientes en tus gastos (alimentación, vivienda, transporte, etc.) por separado?",
+      "En tu relación de gastos, ¿tienes por separado los gastos fijos y los gastos variables?"
+    ]
+  },
+  {
+    title: "Manejo de ingresos",
+    color: "#EB5757",
+    questions: [
+      "¿Tus ingresos aún dependen de un tercero?",
+      "¿Trabajas para que tus ingresos aumenten por lo menos cada tres meses?",
+      "Sí eres un profesional independiente o emprendedor, ¿fortaleces constantemente tu marca personal o la de tu empresa?",
+      "¿Evalúas constantemente oportunidades de negocio o actividades comerciales que te permiten aumentar tus ingresos?",
+      "¿Has adaptado herramientas digitales a tu actividad comercial que permitan potenciar tus ingresos?"
+    ]
+  },
+  {
+    title: "Manejo de ahorro y partidas",
+    color: "#EB5B8D",
+    questions: [
+      "¿Te queda dinero al final de mes?",
+      "¿Te pagas a ti primero cada vez que recibes algún tipo de ingreso?",
+      "¿Tienes partidas específicas para el ahorro?",
+      "Si dejaras de trabajar hoy, ¿podrías vivir más de 6 meses sin generar dinero?",
+      "¿Tienes algún instrumento financiero más rentable que la banca comercial para colocar tus ahorros?"
+    ]
+  },
+  {
+    title: "Manejo de los pasivos y la deuda",
+    color: "#3A3866",
+    questions: [
+      "¿Conoces la diferencia entre una deuda buena y una deuda mala?",
+      "¿Posees tarjetas de crédito?",
+      "¿Has caído en mora a causa de una o varias deudas?",
+      "¿Has pedido dinero a prestamistas con altas tasas de interés?",
+      "¿Utilizas la deuda o el financiamiento para apalancar tu empresa o emprendimiento?"
+    ]
+  },
+  {
+    title: "Manejo de los activos",
+    color: "#1E3A5F",
+    questions: [
+      "¿Conoces la diferencia entre activos contables y activos de riqueza?",
+      "¿Posees activos en tu balance general que generen ingresos?",
+      "¿Desarrollas tu marca personal como un activo financiero?",
+      "¿Evalúas el valor de tus activos en el mercado, por lo menos cada 6 meses?",
+      "¿Buscas información y educación para aprender cada día más sobre los activos y sus características?"
+    ]
+  },
+  {
+    title: "Manejo de las inversiones",
+    color: "#3CB878",
+    questions: [
+      "¿Realizas un apartado de tus ingresos específicamente para las inversiones?",
+      "¿Tienes metas anuales de rentabilidad para el capital de tus inversiones?",
+      "¿Posees algún sistema de inversión probado y consistente?",
+      "¿Tu sistema de inversión tiene alguna estrategia de salida si el escenario es negativo para tu capital?",
+      "¿Tienes objetivos claros y sabes por qué debes invertir y qué deseas lograr con el resultado de tus inversiones?"
+    ]
+  }
+];
+
+const recomendaciones = [
+  "Necesitas urgentemente comenzar a organizar y planificar tus finanzas personales. El descontrol y la falta de seguimiento de tus finanzas puede generar pérdidas importantes de tiempo y dinero.",
+  "Revisa tus creencias, hábitos y comportamientos al momento de tomar decisiones con respecto al dinero, allí está gran parte del éxito o fracaso de tus finanzas personales.",
+  "Agradece aquello que tienes y has logrado en tu vida, el agradecimiento trae bendiciones.",
+  "Lleva una relación detallada de gastos diarios, reflejada en partidas y porcentajes que te permitan identificar y medir los ítems con mayor prioridad o peso en tu presupuesto.",
+  "Potencia rápidamente tus ingresos en un plazo no mayor a 60 o 90 días, digitalizando tu actividad comercial o desarrollando nuevas oportunidades de negocio en paralelo a tu actividad actual.",
+  "Crea el hábito de apartar un porcentaje de tus ingresos mensuales para comenzar a construir un capital que te permita ahorrar e invertir a mediano y largo plazo. Recuerda que no importa cuánto dinero generes, lo que realmente importa es cuál es tu capacidad de ahorro.",
+  "Asigna un porcentaje de tus ingresos para salir de deudas lo antes posible y no busques dinero con altas tasas de interés. La deuda es un instrumento de apalancamiento que te puede ayudar a ganar más dinero o te puede llevar a la quiebra.",
+  "Enfócate en adquirir activos de riqueza y no activos contables. La diferencia está en que los primeros generan ingresos y los segundos no necesariamente los generan. Entiende que el primer activo que debe comenzar a generar dinero eres TÚ.",
+  "Es fundamental que puedas aprender sobre inversiones, rentabilidad y consistencia. La única forma de salir de la pobreza es teniendo capital y una estrategia de inversión rentable y consistente que te permita multiplicar el dinero a mediano y largo plazo."
+];
+
+let answers = sections.map(s => new Array(s.questions.length).fill(null));
+let currentSection = 0;
+
+function startTest(){
+  document.getElementById('screen-intro').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  renderSection();
+}
+
+function renderSection(){
+  const sec = sections[currentSection];
+  document.getElementById('secNum').style.background = sec.color;
+  document.getElementById('secNum').textContent = currentSection + 1;
+  document.getElementById('secTitle').textContent = sec.title.toUpperCase();
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+  sec.questions.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'question';
+    const val = answers[currentSection][qi];
+    div.innerHTML = `
+      <p>${q}</p>
+      <div class="options">
+        <button class="opt-btn ${val===2?'selected-si':''}" onclick="setAnswer(${qi},2)">SÍ</button>
+        <button class="opt-btn ${val===1?'selected-no':''}" onclick="setAnswer(${qi},1)">NO</button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+
+  document.getElementById('stepIndicator').textContent = `Sección ${currentSection+1} de ${sections.length}`;
+  document.getElementById('prevBtn').disabled = currentSection === 0;
+  document.getElementById('nextBtn').textContent = currentSection === sections.length - 1 ? 'Ver resultados' : 'Siguiente';
+  updateProgress();
+}
+
+function setAnswer(qi, val){
+  answers[currentSection][qi] = val;
+  renderSection();
+}
+
+function sectionComplete(i){
+  return answers[i].every(v => v !== null);
+}
+
+function nextSection(){
+  if(!sectionComplete(currentSection)){
+    alert('Por favor responde todas las preguntas de esta sección antes de continuar.');
+    return;
+  }
+  if(currentSection < sections.length - 1){
+    currentSection++;
+    renderSection();
+    window.scrollTo({top:0, behavior:'smooth'});
+  } else {
+    showResults();
+  }
+}
+
+function prevSection(){
+  if(currentSection > 0){
+    currentSection--;
+    renderSection();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+}
+
+function updateProgress(){
+  const totalQ = sections.reduce((a,s)=>a+s.questions.length,0);
+  const answeredQ = answers.reduce((a,arr)=>a+arr.filter(v=>v!==null).length,0);
+  const pct = Math.round((answeredQ/totalQ)*100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Progreso: ${pct}%`;
+  document.getElementById('scoreLive').textContent = '';
+}
+
+function sectionScore(i){
+  return answers[i].reduce((a,v)=>a+(v||0),0);
+}
+
+function totalScore(){
+  return sections.reduce((a,_,i)=>a+sectionScore(i),0);
+}
+
+const totalQuestionsCount = sections.reduce((a,s)=>a+s.questions.length,0);
+const scoreMin = totalQuestionsCount * 1;
+const scoreMax = totalQuestionsCount * 2;
+const scoreMid = Math.round((scoreMin + scoreMax) / 2);
+
+function showResults(){
+  document.getElementById('screen-quiz').classList.add('hidden');
+  document.getElementById('screen-results').classList.remove('hidden');
+  document.getElementById('progressBar').style.width = '100%';
+  document.getElementById('progressText').textContent = 'Resultados';
+
+  const total = totalScore();
+  document.getElementById('finalScore').textContent = total;
+  document.getElementById('scoreMaxLabel').textContent = `de ${scoreMax} puntos`;
+
+  const tierEl = document.getElementById('scoreTier');
+  const lowBlock = document.getElementById('lowResultBlock');
+  const highBlock = document.getElementById('highResultBlock');
+
+  if(total < scoreMid){
+    tierEl.textContent = `Necesita atención (${scoreMin}-${scoreMid})`;
+    tierEl.className = 'score-tier tier-low';
+    lowBlock.classList.remove('hidden');
+    highBlock.classList.add('hidden');
+    const list = document.getElementById('recoList');
+    list.innerHTML = '';
+    const letters = ['A','B','C','D','E','F','G','H','I'];
+    recomendaciones.forEach((r,i)=>{
+      const div = document.createElement('div');
+      div.className = 'reco-item';
+      div.innerHTML = `<div class="reco-letter">${letters[i]}</div><p>${r}</p>`;
+      list.appendChild(div);
+    });
+  } else {
+    tierEl.textContent = `Vas muy bien (${scoreMid}-${scoreMax})`;
+    tierEl.className = 'score-tier tier-high';
+    lowBlock.classList.add('hidden');
+    highBlock.classList.remove('hidden');
+  }
+
+  renderBreakdown();
+  renderWheel();
+}
+
+function renderBreakdown(){
+  const container = document.getElementById('breakdownContainer');
+  container.innerHTML = '';
+  sections.forEach((s,i)=>{
+    const score = sectionScore(i);
+    const div = document.createElement('div');
+    div.className = 'breakdown-item';
+    div.innerHTML = `<div class="swatch" style="background:${s.color}"></div><div class="label">${s.title}</div><div class="val">${score}/10</div>`;
+    container.appendChild(div);
+  });
+}
+
+function renderWheel(){
+  const svg = document.getElementById('wheelSvg');
+  const cx = 150, cy = 150, rOuter = 130, rInner = 40;
+  const n = sections.length;
+  const anglePer = (2*Math.PI)/n;
+  let html = '';
+
+  sections.forEach((s,i)=>{
+    const score = sectionScore(i);
+    const frac = (score-5)/5; // 5..10 -> 0..1
+    const r = rInner + frac*(rOuter-rInner);
+    const startAngle = -Math.PI/2 + i*anglePer;
+    const endAngle = startAngle + anglePer;
+
+    function point(radius, angle){
+      return [cx + radius*Math.cos(angle), cy + radius*Math.sin(angle)];
+    }
+    const [x1,y1] = point(r, startAngle);
+    const [x2,y2] = point(r, endAngle);
+    const [ix1,iy1] = point(rInner, startAngle);
+    const [ix2,iy2] = point(rInner, endAngle);
+    const largeArc = anglePer > Math.PI ? 1 : 0;
+
+    const path = `M ${ix1} ${iy1} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} L ${ix2} ${iy2} A ${rInner} ${rInner} 0 ${largeArc} 0 ${ix1} ${iy1} Z`;
+    html += `<path d="${path}" fill="${s.color}" stroke="#fff" stroke-width="2"/>`;
+
+    // label number
+    const midAngle = startAngle + anglePer/2;
+    const [lx,ly] = point(rOuter + 16, midAngle);
+    html += `<text x="${lx}" y="${ly}" font-size="13" font-weight="700" fill="#4a4a6a" text-anchor="middle" dominant-baseline="middle">${i+1}</text>`;
+  });
+
+  // center circle
+  html += `<circle cx="${cx}" cy="${cy}" r="${rInner-4}" fill="#fff" stroke="#eef0f8" stroke-width="2"/>`;
+  html += `<text x="${cx}" y="${cy-4}" font-size="22" font-weight="800" fill="var(--navy)" text-anchor="middle">${totalScore()}</text>`;
+  html += `<text x="${cx}" y="${cy+16}" font-size="10" fill="#8888a5" text-anchor="middle">de ${scoreMax}</text>`;
+
+  svg.innerHTML = html;
+}
+
+function renderIntroWheel(){
+  const svg = document.getElementById('introWheelSvg');
+  const cx = 220, cy = 220, rOuter = 110, rLabel = 148;
+  const n = sections.length;
+  const anglePer = (2*Math.PI)/n;
+  let html = '';
+
+  function point(radius, angle){
+    return [cx + radius*Math.cos(angle), cy + radius*Math.sin(angle)];
+  }
+
+  sections.forEach((s,i)=>{
+    const startAngle = -Math.PI/2 + i*anglePer;
+    const endAngle = startAngle + anglePer;
+    const [x1,y1] = point(rOuter, startAngle);
+    const [x2,y2] = point(rOuter, endAngle);
+    const largeArc = anglePer > Math.PI ? 1 : 0;
+    const path = `M ${cx} ${cy} L ${x1} ${y1} A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+
+    html += `<path class="intro-slice" data-index="${i}" d="${path}" fill="${s.color}" stroke="#fff" stroke-width="3" onmouseenter="hoverIntroSlice(${i})" onmouseleave="unhoverIntroSlice()" onclick="jumpToSection(${i})"><title>${s.title}</title></path>`;
+
+    // number inside slice
+    const midAngle = startAngle + anglePer/2;
+    const [nx,ny] = point(rOuter*0.62, midAngle);
+    html += `<text class="intro-label" x="${nx}" y="${ny}" font-size="18" fill="#fff" text-anchor="middle" dominant-baseline="middle" style="pointer-events:none;">${i+1}</text>`;
+
+    // leader line + external label
+    const [ex1,ey1] = point(rOuter, midAngle);
+    const [ex2,ey2] = point(rLabel, midAngle);
+    const anchor = Math.cos(midAngle) > 0.15 ? 'start' : (Math.cos(midAngle) < -0.15 ? 'end' : 'middle');
+    const labelX = ex2 + (anchor==='start'? 6 : anchor==='end'? -6 : 0);
+    html += `<line class="intro-label-line" x1="${ex1}" y1="${ey1}" x2="${ex2}" y2="${ey2}" stroke="#c7cae2" stroke-width="1.5"/>`;
+
+    const words = s.title.replace('Manejo de ', '').replace('Manejo del ', '').split(' ');
+    const lines = [];
+    let line = '';
+    words.forEach(w=>{
+      if((line + ' ' + w).trim().length > 9){ lines.push(line.trim()); line = w; }
+      else { line = (line + ' ' + w).trim(); }
+    });
+    if(line) lines.push(line);
+
+    lines.forEach((ln, li)=>{
+      html += `<text class="intro-label" x="${labelX}" y="${ey2 + li*13 - (lines.length-1)*6}" font-size="12" fill="var(--navy)" text-anchor="${anchor}">${ln}</text>`;
+    });
+  });
+
+  svg.innerHTML = html;
+}
+
+function hoverIntroSlice(i){
+  document.querySelectorAll('.intro-slice').forEach(el=>{
+    if(parseInt(el.dataset.index) !== i) el.classList.add('dim');
+  });
+  document.getElementById('introCaption').textContent = sections[i].title;
+  document.getElementById('introCaption').style.color = 'var(--navy)';
+  document.getElementById('introCaption').style.fontWeight = '700';
+}
+
+function unhoverIntroSlice(){
+  document.querySelectorAll('.intro-slice').forEach(el=> el.classList.remove('dim'));
+  const cap = document.getElementById('introCaption');
+  cap.textContent = 'Pasa el cursor sobre cada porción de la rueda para ver el área, o haz clic para comenzar directamente en esa sección.';
+  cap.style.color = 'var(--muted)';
+  cap.style.fontWeight = '400';
+}
+
+function jumpToSection(i){
+  currentSection = i;
+  document.getElementById('screen-intro').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  renderSection();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+renderIntroWheel();
+
+function restartTest(){
+  answers = sections.map(s => new Array(s.questions.length).fill(null));
+  currentSection = 0;
+  document.getElementById('screen-results').classList.add('hidden');
+  document.getElementById('screen-intro').classList.remove('hidden');
+  document.getElementById('progressBar').style.width = '0%';
+  document.getElementById('progressText').textContent = 'Introducción';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+
+
+</body></html>
